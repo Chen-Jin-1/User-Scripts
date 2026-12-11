@@ -107,7 +107,8 @@
             color: var(--accent-primary);
         }
 
-        .github-btn {
+        .github-btn,
+        .guide-btn {
             background: rgba(30, 41, 59, 0.6);
             backdrop-filter: blur(8px);
             color: var(--text-secondary);
@@ -123,15 +124,18 @@
             text-decoration: none;
             transition: all 0.25s ease;
             cursor: pointer;
+            font-family: 'PingFang', sans-serif;
         }
 
-        .github-btn i {
+        .github-btn i,
+        .guide-btn i {
             opacity: .7;
             color: var(--text-primary);
             transition: all 0.25s ease;
         }
 
-        .github-btn:hover {
+        .github-btn:hover,
+        .guide-btn:hover {
             border-color: var(--accent-primary);
             background: rgba(59, 130, 246, 0.15);
             color: var(--text-primary);
@@ -139,7 +143,8 @@
             transform: translateY(-2px);
         }
 
-        .github-btn:hover i {
+        .github-btn:hover i,
+        .guide-btn:hover i {
             opacity: 1;
         }
 
@@ -339,10 +344,6 @@
             flex-shrink: 0;
         }
 
-        .btn-detail-icon::before {
-            display: none; /* 去掉通用 .btn 的左侧竖条 */
-        }
-
         .btn-detail-icon:hover {
             background: rgba(139, 92, 246, 0.25);
             border-color: #a78bfa;
@@ -403,6 +404,11 @@
 
         .card-meta .date {
             color: var(--accent-primary);
+        }
+
+        .card-meta .date i {
+            color: #4ade80;
+            opacity: 0.8;
         }
 
         /* ===== 底部按钮 (继承主页风格) ===== */
@@ -566,6 +572,197 @@
             to { transform: rotate(360deg); }
         }
 
+        /* ===== 安装说明弹窗（修复入场/出场动画）===== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;              /* 始终 flex，靠 visibility/opacity 控制显隐 */
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+        }
+
+        .modal-backdrop.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 560px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+            padding: 1.8rem;
+            transform: translateY(20px) scale(0.97);
+            opacity: 0;
+            transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.1), opacity 0.28s ease;
+        }
+
+        .modal-backdrop.show .modal {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .modal-header h2 i {
+            color: var(--accent-primary);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+        }
+
+        .modal-body {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .modal-body p {
+            margin-bottom: 0.8rem;
+        }
+
+        .modal-body ol {
+            margin: 0.4rem 0 1rem 1.2rem;
+            padding: 0;
+        }
+
+        .modal-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-body a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(59, 130, 246, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .modal-body a:hover {
+            color: #93c5fd;
+            border-bottom-color: #93c5fd;
+        }
+
+        .modal-body .highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(59, 130, 246, 0.12);
+            color: #93c5fd;
+            padding: 0.1rem 0.5rem;
+            border-radius: 6px;
+            font-weight: 500;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .modal-body .warn {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            margin: 0.8rem 0;
+            color: #fcd34d;
+        }
+
+        .modal-body .warn i {
+            margin-right: 6px;
+        }
+
+        .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .modal-checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .modal-checkbox input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent-primary);
+            cursor: pointer;
+        }
+
+        .modal-ok-btn {
+            padding: 0.5rem 1.6rem;
+            border-radius: 40px;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: 'PingFang', sans-serif;
+        }
+
+        .modal-ok-btn:hover {
+            background: rgba(59, 130, 246, 0.3);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+            transform: translateY(-2px);
+        }
+
         /* ===== Toast ===== */
         .toast-message {
             position: fixed;
@@ -607,6 +804,9 @@
             .header h1 { font-size: 1.6rem; }
             .search-box input { min-width: 140px; }
             .btn { padding: 8px 14px; font-size: 13px; }
+            .modal { padding: 1.4rem; }
+            .modal-footer { flex-direction: column; align-items: stretch; }
+            .modal-ok-btn { width: 100%; }
         }
 
         @media (max-width: 480px) {
@@ -630,6 +830,9 @@
         <h1><i class="fas fa-code"></i> Chen-Jin 的脚本库</h1>
         <div class="header-actions">
             <span class="badge"><i class="fas fa-archive"></i> <span id="scriptCount">0</span> 个脚本</span>
+            <button class="guide-btn" id="guideBtn" type="button">
+                <i class="fas fa-circle-question"></i> 安装说明
+            </button>
             <a class="github-btn" href="https://github.com/Chen-Jin-1/User-Scripts" target="_blank" rel="noopener noreferrer">
                 <i class="fab fa-github"></i> GitHub 仓库
             </a>
@@ -666,12 +869,58 @@
     </div>
 </div>
 
+<!-- 安装说明弹窗 -->
+<div class="modal-backdrop" id="guideModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <div class="modal-header">
+            <h2 id="guideTitle"><i class="fas fa-download"></i> 安装说明</h2>
+            <button class="modal-close" id="guideCloseBtn" type="button" aria-label="关闭">
+                <i class="fas fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p>本脚本库的脚本主要基于 <span class="highlight"><i class="fas fa-user-monkey"></i> 暴力猴（Violentmonkey）</span> 开发和测试，强烈建议使用暴力猴安装。</p>
+
+            <p><strong>安装步骤：</strong></p>
+            <ol>
+                <li>先在浏览器中安装用户脚本管理器 <strong>暴力猴</strong>（支持 Chrome / Edge / Firefox）。</li>
+                <li>点击脚本卡片上的 <span class="highlight"><i class="fas fa-download"></i> 安装</span> 按钮，暴力猴会自动识别并弹出安装界面。</li>
+                <li>在安装界面确认后点击「安装」即可。</li>
+            </ol>
+
+            <div class="warn">
+                <i class="fas fa-triangle-exclamation"></i>
+                如果点击「安装」后浏览器直接下载了 <code>.user.js</code> 文件，而不是弹出安装界面，说明你<strong>还没有安装用户脚本管理器</strong>。请先安装暴力猴再重试。
+            </div>
+
+            <p><strong>关于 HttpOnly：</strong></p>
+            <p>部分脚本需要开启 HttpOnly 才能正常工作。开启方法请参考：<br>
+                <a href="https://d.chen-jin.dpdns.org/enableHttpOnly" target="_blank" rel="noopener noreferrer">
+                    https://d.chen-jin.dpdns.org/enableHttpOnly
+                </a>
+            </p>
+        </div>
+        <div class="modal-footer">
+            <label class="modal-checkbox">
+                <input type="checkbox" id="guideDontShow">
+                不再提示
+            </label>
+            <button class="modal-ok-btn" id="guideOkBtn" type="button">知道了</button>
+        </div>
+    </div>
+</div>
+
 <!-- Toast -->
 <div id="toast" class="toast-message">
     <span id="toastText">已复制到剪贴板</span>
 </div>
 
 <script type="module">
+    // ---------- 配置 ----------
+    const GITHUB_REPO = 'Chen-Jin-1/User-Scripts';
+    const GITHUB_BRANCH = 'main';
+    const GUIDE_STORAGE_KEY = 'cj_install_guide_dismissed';
+
     // ---------- 脚本数据（将由 ./_script.js 填充）----------
     let scripts = [];
 
@@ -684,6 +933,11 @@
     const toast = document.getElementById('toast');
     const toastText = document.getElementById('toastText');
     const scriptCountSpan = document.getElementById('scriptCount');
+    const guideModal = document.getElementById('guideModal');
+    const guideBtn = document.getElementById('guideBtn');
+    const guideCloseBtn = document.getElementById('guideCloseBtn');
+    const guideOkBtn = document.getElementById('guideOkBtn');
+    const guideDontShow = document.getElementById('guideDontShow');
 
     let searchTerm = '';
 
@@ -694,6 +948,28 @@
             return relativePath;
         }
         return new URL(relativePath, window.location.href).href;
+    }
+
+    // ---------- 从 URL 中提取根目录文件名（用于 GitHub API 的 path）----------
+    function getFileNameFromUrl(url) {
+        try {
+            const u = new URL(url, window.location.href);
+            const parts = u.pathname.split('/').filter(Boolean);
+            return decodeURIComponent(parts[parts.length - 1] || '');
+        } catch (e) {
+            return '';
+        }
+    }
+
+    // ---------- 格式化日期为 YYYY-MM-DD ----------
+    function formatDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
     }
 
     // ---------- Toast ----------
@@ -780,23 +1056,17 @@
     }
 
     // ---------- 从脚本内容中解析元数据 ----------
-    // 支持：
-    //   @name / @author / @version / @icon / @description / @desc
-    //   JSON 形式的 "name" / "author" / "version" / "icon" / "description"
-    //   以及 metadata 块内嵌 JSON
     function parseMetadataFromContent(content) {
         if (!content) return {};
 
         const meta = {};
 
-        // 1. 尝试提取 @metadata 块（可能包含 JSON）
         const metaBlockMatch = content.match(/\/\*\s*@metadata[\s\S]*?\*\//i);
         let metaBlockText = '';
         if (metaBlockMatch) {
             metaBlockText = metaBlockMatch[0];
         }
 
-        // 2. 尝试从 metadata 块中解析 JSON
         if (metaBlockText) {
             try {
                 const jsonText = metaBlockText
@@ -812,7 +1082,6 @@
             }
         }
 
-        // 3. 逐字段用正则补充/覆盖（支持 @key value 和 "key": "value" 两种）
         const fieldMap = {
             name: ['name'],
             author: ['author'],
@@ -824,14 +1093,12 @@
         for (const [field, aliases] of Object.entries(fieldMap)) {
             if (meta[field]) continue;
             for (const alias of aliases) {
-                // @alias value
                 const atRe = new RegExp('@' + alias + '\\s+([^\\n\\r*]+)', 'i');
                 const atMatch = content.match(atRe);
                 if (atMatch && atMatch[1]) {
                     meta[field] = atMatch[1].trim();
                     break;
                 }
-                // "alias": "value"
                 const jsonRe = new RegExp('["\']' + alias + '["\']\\s*:\\s*["\']([^"\']+)["\']', 'i');
                 const jsonMatch = content.match(jsonRe);
                 if (jsonMatch && jsonMatch[1]) {
@@ -844,7 +1111,7 @@
         return meta;
     }
 
-    // ---------- 渲染图标（FontAwesome class 或 图片 URL）----------
+    // ---------- 渲染图标 ----------
     function renderIconHtml(iconValue, fallbackClass) {
         if (!iconValue) {
             return `<i class="fas ${fallbackClass}"></i>`;
@@ -858,6 +1125,30 @@
             if (/^fa-/.test(cls)) cls = 'fas ' + cls;
         }
         return `<i class="${escapeHtml(cls)}"></i>`;
+    }
+
+    // ---------- 获取 GitHub 文件最近更新时间 ----------
+    async function fetchLastUpdated(fileName) {
+        if (!fileName) return null;
+        const api = `https://api.github.com/repos/${GITHUB_REPO}/commits?path=${encodeURIComponent(fileName)}&sha=${GITHUB_BRANCH}&per_page=1`;
+        try {
+            const resp = await fetch(api, {
+                headers: { 'Accept': 'application/vnd.github+json' },
+                cache: 'no-store'
+            });
+            if (!resp.ok) {
+                console.warn('GitHub commits API 返回非 2xx:', resp.status);
+                return null;
+            }
+            const json = await resp.json();
+            if (Array.isArray(json) && json[0] && json[0].commit && json[0].commit.committer) {
+                return json[0].commit.committer.date || null;
+            }
+            return null;
+        } catch (err) {
+            console.warn('获取 GitHub 更新时间失败:', err);
+            return null;
+        }
     }
 
     // ---------- 获取并应用脚本详细信息 ----------
@@ -931,23 +1222,25 @@
                 updated = true;
             }
 
-            const { pathname } = new URL(url);
-
-            fetch(`https://api.github.com/repos/Chen-Jin-1/User-Scripts/commits?path=${pathname}&per_page=1`)
-                .then(r => r.json())
-                .then(j => {
-                    const t = new Date(j[0].commit.committer.date).toLocaleString();
-                    const e = document.createElement('span');
-                    e.className = "date";
-                    const i = document.createElement('i');
-                    i.className = "fas fa-clock";
-                    e.replaceChildren(i, ' ', t);
-                    card.querySelector('.author').after(e);
-                })
+            // 最近更新时间（GitHub commits API）
+            const fileName = getFileNameFromUrl(url);
+            const updatedIso = await fetchLastUpdated(fileName);
+            if (updatedIso) {
+                const metaRow = card.querySelector('.card-meta');
+                if (metaRow) {
+                    let dateEl = metaRow.querySelector('.date');
+                    if (!dateEl) {
+                        dateEl = document.createElement('span');
+                        dateEl.className = 'date';
+                        metaRow.appendChild(dateEl);
+                    }
+                    dateEl.innerHTML = `<i class="fas fa-clock"></i> ${escapeHtml(formatDate(updatedIso))}`;
+                }
+                updated = true;
+            }
 
             if (updated) {
                 showToast('✅ 已更新脚本详情', 2000);
-                // 获取成功后隐藏详情按钮
                 btn.classList.add('hidden');
             } else {
                 showToast('⚠️ 未在脚本中找到元数据', 2000);
@@ -1071,6 +1364,47 @@
         renderAll(active, merged);
     }
 
+    // ---------- 安装说明弹窗 ----------
+    function openGuide() {
+        guideModal.classList.add('show');
+        // 每次打开时清空勾选，避免误把本次当作“不再提示”
+        guideDontShow.checked = false;
+    }
+
+    function closeGuide() {
+        if (guideDontShow.checked) {
+            try {
+                localStorage.setItem(GUIDE_STORAGE_KEY, '1');
+            } catch (e) { /* 忽略隐私模式异常 */ }
+        }
+        guideModal.classList.remove('show');
+    }
+
+    function initGuide() {
+        let dismissed = false;
+        try {
+            dismissed = localStorage.getItem(GUIDE_STORAGE_KEY) === '1';
+        } catch (e) { /* 忽略 */ }
+        if (!dismissed) {
+            // 稍等片刻，避免与页面加载动画冲突
+            setTimeout(openGuide, 600);
+        }
+
+        guideBtn.addEventListener('click', openGuide);
+        guideCloseBtn.addEventListener('click', closeGuide);
+        guideOkBtn.addEventListener('click', closeGuide);
+        // 点击遮罩关闭（仅在点击遮罩本身时）
+        guideModal.addEventListener('click', function(e) {
+            if (e.target === guideModal) closeGuide();
+        });
+        // Esc 关闭
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && guideModal.classList.contains('show')) {
+                closeGuide();
+            }
+        });
+    }
+
     // ---------- 事件绑定 ----------
     function setupEvents() {
         container.addEventListener('click', function(e) {
@@ -1155,6 +1489,7 @@
 
     // ---------- 启动 ----------
     function init() {
+        initGuide();
         loadScripts();
     }
 

@@ -139,6 +139,12 @@ export const scripts = [
         url: "kwDl.user.js",
         author: "Chen-Jin",
     },
+    {
+        name: 'LiteCCW 增强',
+        desc: '[开发中] LiteCCW 登录桥接与 iframe 增强',
+        url: 'liteccw.user.js',
+        author: 'Chen-Jin',
+    },
     { 
         name: "恢复登录", 
         desc: "掉登后点击按钮即可自动登录", 
