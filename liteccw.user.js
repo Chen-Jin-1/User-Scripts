@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name              LiteCCW 增强
 // @namespace         liteccw-enhancer
-// @version           0.3.1
+// @version           0.3.2
 // @description       LiteCCW 登录桥接与 iframe 增强
 // @author            Chen-Jin
 // @match             https://ccw.chen-jin.dpdns.org/*
+// @match             https://www.ccw.site/
 // @icon              https://ccw.chen-jin.dpdns.org/assets/favicon.svg
 // @grant             GM_cookie
 // @grant             GM_xmlhttpRequest
@@ -160,7 +161,7 @@
             if (!d.body?.accountObjectId) return { ok: false, msg: d.msg || '登录失败' };
             
             const token = await getToken();
-            if (!token) return { ok: false, msg: '未获取到 token' };
+            if (!token) return { ok: false, msg: '未获取到 token，请检查 HttpOnly Cookie 读取是否授权，授权方法见 https://d.chen-jin.dpdns.org/enableHttpOnly' };
             
             return await finishLogin(token, loginKey, opts);
         } catch (e) {
