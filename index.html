@@ -403,7 +403,7 @@
         }
 
         .card-meta .date {
-            color: var(--accent-primary);
+            color: #4ade80;
         }
 
         .card-meta .date i {
@@ -691,15 +691,16 @@
         }
 
         .modal-body .highlight {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
+            display: inline-block;
+            vertical-align: middle;
             background: rgba(59, 130, 246, 0.12);
             color: #93c5fd;
-            padding: 0.1rem 0.5rem;
+            padding: 0.05rem 0.5rem;
             border-radius: 6px;
             font-weight: 500;
             border: 1px solid rgba(59, 130, 246, 0.2);
+            line-height: 1.4;
+            margin: 0 2px;
         }
 
         .modal-body .warn {
@@ -969,7 +970,7 @@
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, '0');
         const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        return `${y}/${m}/${day} ${d.getHours()}:${d.getMinutes()}:${d.getSeconds()}`
     }
 
     // ---------- Toast ----------
