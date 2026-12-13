@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name              LiteCCW 增强
 // @namespace         liteccw-enhancer
-// @version           0.3.2
+// @version           0.3.3
 // @description       LiteCCW 登录桥接与 iframe 增强
 // @author            Chen-Jin
 // @match             https://ccw.chen-jin.dpdns.org/*
@@ -154,7 +154,7 @@
                 data: JSON.stringify({
                     loginKey, password,
                     clientCode: 'STUDY_COMMUNITY',
-                    extra: JSON.stringify({ device: DEVICE, browser: navigator.userAgent }),
+                    extra: JSON.stringify({ device: 'LiteCCW', browser: 'LiteCCW' }),
                 }),
             });
             const d = JSON.parse(r.responseText);
@@ -191,7 +191,7 @@
                     countryCode: '86',
                     ruleCode: 'ccw_sms',
                     scene: 'loginbyPhone',
-                    extra: JSON.stringify({ device: DEVICE, browser: navigator.userAgent }),
+                    extra: JSON.stringify({ device: 'LiteCCW', browser: 'LiteCCW' }),
                 }),
             });
             const d = JSON.parse(r.responseText);
